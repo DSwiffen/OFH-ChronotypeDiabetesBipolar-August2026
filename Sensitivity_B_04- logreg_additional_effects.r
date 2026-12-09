@@ -1,6 +1,6 @@
 #### Objective: Create a new logreg output in which the bipolar disorder coefficient is added to each chronotype output - do so manually to negate the need for a specific R package
 
-### To run after '03e - logreg_sensitivity_comparison_psychotropics.r'
+### To run after 'Sensitivity_A+B_03- logreg.r'
 
 ################ Whole sample - no-BD comparison group - adjusted for psychotropics - main effect (sen2) ######################
 #generate objects
