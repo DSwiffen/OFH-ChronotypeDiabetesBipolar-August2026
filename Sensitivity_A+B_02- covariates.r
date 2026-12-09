@@ -1,6 +1,6 @@
 ### Aim:  i) to create covariates from the dataset using the alternative no-BD comparison group
 
-# Run this code after 01d - cleaning.R
+# Run this code after 'Sensitivity_A+B_01- cleaning.r'
 
 ## Start in Python kernel
 %%bash
