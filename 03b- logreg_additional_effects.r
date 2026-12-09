@@ -1,6 +1,6 @@
 #### Objective: Create a new logreg output in which the bipolar disorder coefficient is added to each chronotype output - do so manually to negate the need for a specific R package
 
-### To run after 'logreg.r'
+### To run after '03- logreg.r'
 
 ################ Whole sample - main effect (fit6) ######################
 #generate objects
