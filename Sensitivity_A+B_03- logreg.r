@@ -4,7 +4,7 @@
 ##          - Additionally adjusted for use of psychotropic medications (Sensitivity B)
 ##          - Stratified according to sex
 
-## Run this code after Sensitivity_01 - cleaning.r and Sensitivity_02 - covariates.r
+## Run this code after 'Sensitivity_A+B_02 - covariates.r'
 
 # Open Python kernel
 %%bash
