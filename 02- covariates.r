@@ -1,5 +1,7 @@
 ### Aim:  i) to create covariates from the dataset
 
+# To run after 01- cleaning.r
+
 ## Start in Python kernel
 %%bash
 dx download "/sleep_bipolar/alldata_clean_00.csv"
