@@ -1,6 +1,4 @@
-### Aim:    i) to create covariates from the dataset
-###        ii) to count number of missing data points per covariate
-###       iii) to generate a baseline characteristics table comparing bipolar and MHP per covariate
+### Aim:  i) to create covariates from the dataset
 
 ## Start in Python kernel
 %%bash
@@ -9,7 +7,7 @@ dx download "/sleep_bipolar/alldata_clean_00.csv"
 library(dplyr)
 library(stringr)
 library(tidyr)
-# Read CSV created from 01- cleaning.r
+# Read CSV
 alldata <- read.csv("alldata_clean_00.csv")
 
 ###############################################################################
@@ -104,7 +102,6 @@ alldata <- alldata %>% mutate(meds_clean = case_when(
 ))
 
 #### MULTIPLE DEPRIVATION INDEX ####
-# Create new deprivation index variable with missing assigned as NA
 names(alldata)[names(alldata) == "multiple_deprivation_index"] <- "mdi"
 
 alldata <- alldata %>% mutate(mdi_quintile = case_when(
@@ -118,17 +115,16 @@ alldata <- alldata %>% mutate(mdi_quintile = case_when(
 ))
 
 #### BMI ####
-# Create new height and weight variables from clinic data, using self-report only if clinic data is unavailable
 alldata$height <- ifelse(is.na(alldata$height_clinic),
                          alldata$height_sr, alldata$height_clinic)
 alldata$weight <- ifelse(is.na(alldata$weight_clinic),
                          alldata$weight_sr, alldata$weight_clinic)
-#Calculate BMI. NAs automatically generated if either height or weight is missing
+#Calculate BMI
 alldata$height <- alldata$height / 100 # convert to meters
 alldata$bmi <- alldata$weight/alldata$height^2
 
 #### MULTIMORBIDITY ####
-## Count missing multimorbidity data
+
 alldata <- alldata %>%
   mutate(missing_diag_var = 
            diag_sys%in% c("do not know","prefer not to answer")|
@@ -527,5 +523,6 @@ write.csv(alldata, "alldata_clean_01.csv")
 %%bash
 dx upload "total_sample.csv"
 dx upload "missing_multimorbidity.csv"
-dx upload "baseline_characteristics.csv"
+dx upload "baseline_categorical.csv"
+dx upload "baseline_continuous.csv"
 dx upload "alldata_clean_01.csv"
