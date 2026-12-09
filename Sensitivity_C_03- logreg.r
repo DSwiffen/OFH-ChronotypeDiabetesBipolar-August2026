@@ -4,7 +4,7 @@
 ##          - Partially adjusted for covariates not including the health-related covariates BMI, physical activity and physical multimorbidity
 ##          - Stratified according to sex
 
-# To run after 02- covariates.r
+### To run after '02- covariates.r'
 
 # Open Python kernel
 %%bash
