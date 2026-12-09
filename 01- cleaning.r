@@ -1,5 +1,5 @@
 ### Aim: i) to rename variables to make them easier to use 
-###     ii) to generate a sample to be used for further analysis by removing missing data or data that cannot be categorised into one of the two groups
+###     ii) to generate a sample to be used for further analysis by removing missing data or data that cannot be categorised into one of the eight groups
 ###    iii) to count missing data and number of data points removed
 ###     vi) to create groups to be used in analysis
 
@@ -146,7 +146,8 @@ diag_rm_n <- nrow(alldata)
 # Count data by group
 diag_rm_n_by_group <- table(alldata$mhp, useNA = "ifany")
 
-## Count the number of data points to be removed due to night shifts or missing
+## Count number of night shift workers and drop cases that work night shifts or who answered "do not know" or "prefer not to answer" to the question on night shifts
+#Count the number of data points to be removed due to night shifts or missing
 n_night_shifts_or_no_answer <- sum(alldata$night_shifts %in% c("always","sometimes","usually","do not know",
                                                                                               "prefer not to answer"))
 ##Remove night shifts
@@ -186,15 +187,16 @@ no_mhp_psych_meds_n <- nrow(test)
 alldata <- alldata[!alldata$psych_meds_con %in% TRUE, ]
 # Count total with these participant removed
 no_mhp_psych_meds_rm_n <- nrow(alldata)
-
 # Count data by group
 analysis_total_by_group <- table(alldata$mhp, useNA = "ifany") 
+
 
 
 ###############################################################################
 ################## CREATE OUTCOME VARIABLE: TYPE 2 DIABETES ###################
 ###############################################################################
 
+### T2DM
 # Create new column TRUE if diag_endo contains the string "Type 2 diabetes"
 alldata <- alldata %>% 
   mutate(t2dm = case_when(
@@ -205,7 +207,6 @@ alldata <- alldata %>%
     diag_sys == "endocrine" &
       (diag_endo %in% c("do not know","prefer not to answer") | is.na(diag_endo)) ~ NA,
     TRUE ~ FALSE))
-
 
 ###############################################################################
 ############# CREATE PREDICTOR VARIABLE: DIFFERENT CHRONOTYPES  ###############
