@@ -1,6 +1,6 @@
 #### Objective: Create a new logreg output in which the bipolar disorder coefficient is added to each chronotype output - do so manually to negate the need for a specific R package
 
-### To run after '03e - logreg_sensitivity_c_sequential_modelling.r'
+### To run after 'Sensitivity_C_03- logreg.r'
 
 ################ Whole sample - partially adjusted - main effects (sen1) ######################
 #generate objects
