@@ -1,5 +1,7 @@
 ### Aim:  i) complete versus incomplete case comparison of baseline characteristics
 
+# To run after 02- covariates.r
+
 ## Start in Python kernel
 %%bash
 dx download "/sleep_bipolar/alldata_clean_01.csv"
