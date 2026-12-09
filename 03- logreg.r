@@ -3,6 +3,7 @@
 ##            - Stratified according to sex
 ##       ii) Compare nested models with and without the interaction term using to determine whether the interaction term improves model fit
 
+# To run after 02- covariates.r
 
 # Open Python kernel
 %%bash
