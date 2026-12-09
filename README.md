@@ -49,5 +49,30 @@ This is written in long form using baseR to prevent the need to download a speci
 04- complete_versus_incomplete_cases.r
 A comparison of complete versus incomplete cases. 
 The sample is stratified according to cases with a full complement of data in each included covariate and cases that have data missing in at least one covariate. 
+
+05- adjusted_predicted_probabilities.r
+Adjusted predicted probabilities are generated from the logistic regression models. Predicted probabilities are calculated for each individual using their observed covariate values and then averaged across the analytical sample.
+A table is generated with adjusted predicted probabilities and odds ratios presented together.
+
+Sensitivity_A+B_01- cleaning.r
+A data cleaning file for sensitivity analyses A + B.
+Sensitivity analysis A uses an alternative comparison group made up of participants without a diagnosis of bipolar disorder (but who could have self-reported another mental health problem).
+Sensitivity analysis B uses the alternative comparison group and is additionally adjusted for psychotropic medication use. 
+
+Sensitivity_A+B_02- covariates.r
+Covariates are generated using the alternative comparison group
+
+Sensitivity_A+B_03- logreg.r
+Logistic regression analyses are completed for both sensitivity analyses A and B.
+
+Sensitivity_A_04- logreg_additional_effects.r and Sensitivity_B_04- logreg_additional_effects.r
+For each sensitivity analysis, the effect of bipolar on odds of type 2 diabetes is added to the additional effect of the chronotype interaction. 
+
+Sensitivity_C_03- logreg.r
+Logistic regression analysis is completed for sensitivity analysis C.
+Sensitivity analysis C uses the primary analysis comparison group (participants with no self-reported mental health problems) without adjusting for health-related factors BMI, physical activity or physical multimorbidity. 
+
+Sensitivity_C_04- logreg_additional_effects.r
+For sensitivity analysis C, the effect of bipolar on odds of type 2 diabetes is added to the additional effect of the chronotype interaction. 
 Covariates for complete and incomplete cases are combined into a baseline characteristics table, separated by group. 
 
