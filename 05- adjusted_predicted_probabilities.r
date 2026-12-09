@@ -1,6 +1,6 @@
 ### Generate predicted probabilities from logistic regression data and present these alongside odds ratio ###
 
-# This code is to be run after 03 - logreg.r
+# This code is to be run after '03 - logreg.r'
 
 #Load libraries
 library(dplyr)
